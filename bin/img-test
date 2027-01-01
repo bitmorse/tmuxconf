@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Draws a red square and a blue square using sixel graphics.
+# Two coloured squares = images work here.
+# Nothing, or garbage characters = this terminal / tmux setup can't show sixel.
+img=$'\eP0;0;0q"1;1;160;60#1;2;90;15;15#2;2;15;40;90'
+for _ in $(seq 10); do img+='#1!70~$#2!90?!70~-'; done   # 10 bands x 6px = 60px tall
+img+=$'\e\\'
+echo "Sixel test (expect a red and a blue square):"
+printf '%s\n' "$img"
+echo "Done."

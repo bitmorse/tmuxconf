@@ -1,0 +1,60 @@
+# tmuxconf
+
+My tmux setup: touch scrolling, a link picker, a cheatsheet and a window overview.
+It works well from phone SSH apps such as ServerCat.
+
+## Install on a new server
+
+```sh
+git clone <this-repo-url> ~/tmuxconf
+cd ~/tmuxconf && make install
+```
+
+## Update
+
+```sh
+cd ~/tmuxconf && make update     # git pull + re-link + reload tmux
+```
+
+## How it works
+
+`make install` creates symlinks that point into this repo, so a `git pull` changes the
+config on that server straight away:
+
+| Link                    | Points to         |
+|-------------------------|-------------------|
+| `~/.tmux.conf`          | `tmux.conf`       |
+| `~/.tmux/tmuxconf`      | this repo         |
+| `~/.local/bin/tmux-help`| `bin/tmux-help`   |
+| `~/.local/bin/img-test` | `bin/img-test`    |
+
+If a real file is already in one of those places, it is renamed to `*.bak.<timestamp>` first.
+`make uninstall` removes the links.
+
+Features that need a newer tmux (image passthrough 3.3+, hyperlinks and sixel 3.4+)
+are skipped quietly on older servers. Run `make check` to see which features a server gets.
+
+## Per-server tweaks
+
+Put them in `~/.tmux.local.conf`. It is loaded last and is not part of the repo.
+
+## Layout
+
+```
+tmux.conf          the config
+bin/               commands: tmux-help, img-test
+scripts/           helpers called by key bindings (url-picker, close-picker, version-ge)
+share/             cheatsheet.txt (shown by Ctrl-b h)
+```
+
+## Keys
+
+Press `Ctrl-b h` inside tmux to see them all. The added ones are:
+
+- `Ctrl-b h`: cheatsheet
+- `Ctrl-b u`: pick a link from the screen
+- `Ctrl-b g`: overview of all windows, tap one to switch
+- `Ctrl-b Q`: close a window from a menu
+- `Ctrl-b A`: copy everything on screen in this pane to the clipboard
+- `Ctrl-b T`: switch tmux mouse mode off or on (off lets the terminal app's own selection work)
+- Drag to select: the selection stays highlighted and is copied. Double-tap selects a word, triple-tap a line.

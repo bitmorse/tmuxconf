@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Show the tmux cheatsheet (also on Ctrl-b h inside tmux)
+here="$(dirname "$(readlink -f "$0")")"
+exec less -R -P '  ↑↓ scroll · q close' "$here/../share/cheatsheet.txt"
