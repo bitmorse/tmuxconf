@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-# Usage: force-utf8 <client>
+# Usage: force-utf8 [client]     (no client: check all of them)
 # Without a UTF-8 locale on connect, tmux draws symbols as "_". There is no
 # option for it, so re-attach such a client with `tmux -u`. Cannot loop: a client
 # started with -u always counts as UTF-8.
+
 # First let the terminal answer tmux's questions about its features. Too early, and
 # the late answers end up as stray text (like "1c") in the shell.
 sleep 1.5
+# One at a time, so a client isn't re-attached twice
+if command -v flock >/dev/null; then
+  mkdir -p "$HOME/.cache/tmuxconf" && exec 9>"$HOME/.cache/tmuxconf/force-utf8.lock" && flock -w 10 9
+fi
 tmux list-clients -F '#{client_utf8} #{client_name} #{session_name}' | while read -r utf8 name session; do
-  [ "$name" = "$1" ] && [ "$utf8" = 0 ] || continue
+  [ "$utf8" = 0 ] && [ "${1:-$name}" = "$name" ] || continue
   printf -v cmd 'exec tmux -S %q -u attach-session -t %q' "$(tmux display-message -p '#{socket_path}')" "=$session"
   tmux detach-client -t "$name" -E "$cmd"
+  sleep 1
 done
 exit 0
