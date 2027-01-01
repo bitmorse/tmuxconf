@@ -59,7 +59,8 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
 - `Ctrl-b k`: close a window from a menu
 - `Ctrl-b a`: copy everything on screen in this pane
 - `Ctrl-b t`: switch tmux mouse mode off or on (some terminal apps need it off for their own selection)
-- Tabs at the top: tap one to switch, tap `+` for a new window. The status bar stays at the bottom.
+- Tabs at the top: tap one to switch, tap `+` for a new window. The status bar stays at the bottom,
+  and hides on screens under 20 rows (phone held sideways).
 - Windows running Claude Code show the Claude session title as their name.
 - Drag to select: the selection stays highlighted and is copied. Double-tap selects a word, triple-tap a line.
 
