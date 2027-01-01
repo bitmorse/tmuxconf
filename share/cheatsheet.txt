@@ -49,9 +49,7 @@
   [1mCtrl-b t  [0m mouse off/on
 
   To copy to your PHONE (ServerCat):
-  1. [1mCtrl-b t[0m  (mouse off)
-  2. long-press, select, copy
-  3. [1mCtrl-b t[0m  (mouse on again)
+  long-press, select, copy
 
 [1;33m 🆘 STUCK?[0m
   [1mq[0m or [1mEsc[0m   get out of most things

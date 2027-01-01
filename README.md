@@ -57,7 +57,7 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
 - `Ctrl-b g`: overview of all windows, tap one to switch
 - `Ctrl-b k`: close a window from a menu
 - `Ctrl-b a`: copy everything on screen in this pane
-- `Ctrl-b t`: switch tmux mouse mode off or on (off lets the terminal app's own selection work)
+- `Ctrl-b t`: switch tmux mouse mode off or on (some terminal apps need it off for their own selection)
 - Windows running Claude Code show the Claude session title as their name.
 - Drag to select: the selection stays highlighted and is copied. Double-tap selects a word, triple-tap a line.
 
@@ -66,5 +66,6 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
 Copied text always goes to the tmux buffer (`Ctrl-b ]` pastes it). It also reaches your
 device's clipboard if the terminal app accepts OSC 52, as iTerm2 can.
 
-ServerCat ignored OSC 52 when tested (January 2027). To copy to the phone there, press
-`Ctrl-b t`, long-press to select and copy with ServerCat itself, then press `Ctrl-b t` again.
+ServerCat ignored OSC 52 when tested (January 2027). To copy to the phone there,
+long-press to select and copy with ServerCat itself. This works with mouse mode on or off.
+Wrapped lines are copied with their line breaks; for links, tap them or use `Ctrl-b u`.
