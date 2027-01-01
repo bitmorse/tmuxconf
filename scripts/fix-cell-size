@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Usage: fix-cell-size <client>
+# Some SSH apps (e.g. ServerCat) don't report their size in pixels. tmux then
+# has a 0x0 cell size and won't draw sixel images. If so, assume 8x16 cells.
+# Run by the client-attached / client-resized hooks in tmux.conf.
+client="$1"
+[ -c "$client" ] && command -v python3 >/dev/null || exit 0
+sleep 0.5   # let tmux learn the real size from the terminal first, if it can
+cell="$(tmux list-clients -F '#{client_name} #{client_cell_width}x#{client_cell_height}' \
+  | awk -v c="$client" '$1 == c { print $2 }')"
+case "$cell" in 0x*|*x0) ;; *) exit 0 ;; esac
+python3 - "$client" 2>/dev/null <<'PY'
+import fcntl, os, struct, sys, termios
+fd = os.open(sys.argv[1], os.O_RDWR | os.O_NOCTTY)
+rows, cols, x, y = struct.unpack("HHHH", fcntl.ioctl(fd, termios.TIOCGWINSZ, b"\0" * 8))
+if rows and cols and not (x and y):
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, cols * 8, rows * 16))
+PY
+exit 0

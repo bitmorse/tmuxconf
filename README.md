@@ -43,7 +43,7 @@ Put them in `~/.tmux.local.conf`. It is loaded last and is not part of the repo.
 ```
 tmux.conf          the config
 bin/               commands: tmux-help, img-test
-scripts/           helpers called by key bindings (url-picker, close-picker, version-ge)
+scripts/           helpers called by tmux.conf (url-picker, close-picker, version-ge, fix-cell-size)
 share/             cheatsheet.txt (shown by Ctrl-b h)
 ```
 
