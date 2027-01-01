@@ -50,7 +50,7 @@ update:
 	@$(MAKE) --no-print-directory install
 
 reload:
-	@if tmux info >/dev/null 2>&1; then \
+	@if tmux list-sessions >/dev/null 2>&1; then \
 	  tmux source-file $(HOME)/.tmux.conf && echo "  reloaded running tmux"; \
 	else echo "  tmux not running; config applies next time it starts"; fi
 
@@ -63,7 +63,7 @@ uninstall:
 	done
 
 check:
-	@chmod +x $(REPO)/bin/* $(REPO)/scripts/*
+	@for f in $(REPO)/bin/* $(REPO)/scripts/*; do [ -x "$$f" ] || chmod +x "$$f"; done
 	@command -v tmux >/dev/null || { echo "tmux is not installed (e.g. sudo apt install tmux)"; exit 1; }
 	@echo "$$(tmux -V)"
 	@$(REPO)/scripts/version-ge 3.2 || echo "  warning: tmux < 3.2: popups (help, URL view) won't work"
