@@ -5,7 +5,11 @@
 #   show <n>              (runs inside the popup) print URL n
 set -u
 self="$(readlink -f "$0")"
-state="${TMPDIR:-/tmp}/tmux-urls-$(id -u)"
+# URLs can contain login tokens, so keep the list in a private directory, not /tmp
+umask 077
+dir="$HOME/.cache/tmuxconf"
+mkdir -p "$dir" && chmod 700 "$dir" || exit 1
+state="$dir/urls"
 
 case "${1:-}" in
 menu)
