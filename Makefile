@@ -19,6 +19,14 @@ LINKS := \
 
 install: check
 	@mkdir -p $(HOME)/.tmux $(BIN_DIR)
+	@# tmux also reads these, so an old one would mix with our config
+	@for old in "$(HOME)/.config/tmux/tmux.conf" "$${XDG_CONFIG_HOME:-$(HOME)/.config}/tmux/tmux.conf"; do \
+	  if [ -e "$$old" ] || [ -L "$$old" ]; then \
+	    bak="$$old.bak.$$(date +%Y%m%d-%H%M%S)"; \
+	    mv "$$old" "$$bak"; echo "  disabled old config $$old -> $$bak"; \
+	  fi; \
+	done
+	@[ ! -e /etc/tmux.conf ] || echo "  note: /etc/tmux.conf exists and is loaded before this config"
 	@for pair in $(LINKS); do \
 	  dst="$${pair%%:*}"; src="$$(readlink -f "$(REPO)/$${pair#*:}")"; \
 	  if [ -L "$$dst" ]; then \

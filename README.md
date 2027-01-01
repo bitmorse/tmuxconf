@@ -29,6 +29,7 @@ config on that server straight away:
 | `~/.local/bin/img-test` | `bin/img-test`    |
 
 If a real file is already in one of those places, it is renamed to `*.bak.<timestamp>` first.
+An old `~/.config/tmux/tmux.conf` is renamed the same way, because tmux would load it too.
 `make uninstall` removes the links.
 
 Features that need a newer tmux (image passthrough 3.3+, hyperlinks and sixel 3.4+)
