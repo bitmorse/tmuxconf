@@ -1,6 +1,7 @@
 # tmuxconf
 
-My tmux setup: touch scrolling, a link picker, a cheatsheet and a window overview.
+My tmux setup: tappable window tabs, touch scrolling, a link picker, a cheatsheet and a
+window overview.
 It works well from phone SSH apps such as ServerCat.
 
 ## Install on a new server
@@ -32,7 +33,7 @@ If a real file is already in one of those places, it is renamed to `*.bak.<times
 An old `~/.config/tmux/tmux.conf` is renamed the same way, because tmux would load it too.
 `make uninstall` removes the links.
 
-Features that need a newer tmux (image passthrough 3.3+, hyperlinks and sixel 3.4+)
+Features that need a newer tmux (image passthrough 3.3+, hyperlinks, sixel and the `+` button 3.4+)
 are skipped quietly on older servers. Run `make check` to see which features a server gets.
 
 ## Per-server tweaks
@@ -58,6 +59,7 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
 - `Ctrl-b k`: close a window from a menu
 - `Ctrl-b a`: copy everything on screen in this pane
 - `Ctrl-b t`: switch tmux mouse mode off or on (some terminal apps need it off for their own selection)
+- Tabs at the top: tap one to switch, tap `+` for a new window. The status bar stays at the bottom.
 - Windows running Claude Code show the Claude session title as their name.
 - Drag to select: the selection stays highlighted and is copied. Double-tap selects a word, triple-tap a line.
 

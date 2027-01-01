@@ -68,4 +68,4 @@ check:
 	@echo "$$(tmux -V)"
 	@$(REPO)/scripts/version-ge 3.2 || echo "  warning: tmux < 3.2: popups (help, URL view) won't work"
 	@$(REPO)/scripts/version-ge 3.3 || echo "  note: tmux < 3.3: image passthrough skipped"
-	@$(REPO)/scripts/version-ge 3.4 || echo "  note: tmux < 3.4: hyperlinks and sixel images skipped"
+	@$(REPO)/scripts/version-ge 3.4 || echo "  note: tmux < 3.4: hyperlinks, sixel images and the + button skipped"

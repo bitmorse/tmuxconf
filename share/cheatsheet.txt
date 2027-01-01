@@ -16,6 +16,8 @@
   [1mCtrl-b u[0m   pick a link on screen
 
 [1;33m ▢ WINDOWS (like tabs)[0m
+  [1mtap a tab[0m  switch to it (top bar)
+  [1mtap +[0m      new window
   [1mCtrl-b c[0m   new window
   [1mCtrl-b n[0m   next window
   [1mCtrl-b p[0m   previous window
