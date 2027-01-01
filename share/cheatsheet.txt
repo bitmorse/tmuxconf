@@ -47,8 +47,11 @@
   [1mCtrl-b A  [0m copy whole screen
   [1mCtrl-b ]  [0m paste (inside tmux)
   [1mCtrl-b T  [0m mouse off/on
-             (off = ServerCat's own
-             long-press select)
+
+  To copy to your PHONE (ServerCat):
+  1. [1mCtrl-b T[0m  (mouse off)
+  2. long-press, select, copy
+  3. [1mCtrl-b T[0m  (mouse on again)
 
 [1;33m 🆘 STUCK?[0m
   [1mq[0m or [1mEsc[0m   get out of most things

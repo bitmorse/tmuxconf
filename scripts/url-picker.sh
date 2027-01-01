@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tmux URL picker, bound to Ctrl-b u in ~/.tmux.conf.
 #   menu <pane> <client>  list URLs in the pane (wrapped lines re-joined)
-#   pick <n> <client>     copy URL n to the clipboard and show it in a popup
+#   pick <n> <client>     copy URL n and show it in a popup
 #   show <n>              (runs inside the popup) print URL n
 set -u
 self="$(readlink -f "$0")"
@@ -38,14 +38,14 @@ pick)
   n="$2"; client="$3"
   url="$(sed -n "${n}p" "$state")"
   [ -n "$url" ] || exit 0
-  tmux set-buffer -w -t "$client" -- "$url"   # -w also sends it to the phone clipboard (OSC 52)
+  tmux set-buffer -w -t "$client" -- "$url"   # -w also sends it to the terminal's clipboard (OSC 52)
   tmux display-popup -c "$client" -w 100% -h 60% -T " URL " -E "'$self' show $n"
   ;;
 show)
   url="$(sed -n "${2}p" "$state")"
   # Printed as an OSC 8 hyperlink so it stays one link even when wrapped
   printf '\e]8;;%s\e\\%s\e]8;;\e\\\n\n' "$url" "$url"
-  printf 'Copied to the tmux buffer (and the clipboard, if ServerCat supports OSC 52).\n'
+  printf 'Tap the link to open it. Also copied inside tmux (and to your\nclipboard, if your terminal app allows it; ServerCat does not).\n'
   printf 'Paste inside tmux with Ctrl-b ].  Press any key to close.'
   read -rsn1
   ;;
