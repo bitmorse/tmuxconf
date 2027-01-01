@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Usage: force-utf8 <client>
+# Without a UTF-8 locale on connect, tmux draws symbols as "_". There is no
+# option for it, so re-attach such a client with `tmux -u`. Cannot loop: a client
+# started with -u always counts as UTF-8.
+tmux list-clients -F '#{client_utf8} #{client_name} #{session_name}' | while read -r utf8 name session; do
+  [ "$name" = "$1" ] && [ "$utf8" = 0 ] || continue
+  printf -v cmd 'exec tmux -S %q -u attach-session -t %q' "$(tmux display-message -p '#{socket_path}')" "=$session"
+  tmux detach-client -t "$name" -E "$cmd"
+done
+exit 0
