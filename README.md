@@ -61,6 +61,8 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
 - `Ctrl-b t`: switch tmux mouse mode off or on (some terminal apps need it off for their own selection)
 - Tabs at the top: tap one to switch, tap `+` for a new window. The status bar stays at the bottom,
   and hides on screens under 20 rows (phone held sideways).
+- `PgUp` / `PgDn`: previous or next tab, no `Ctrl-b` needed. Programs such as `less` no longer get
+  these keys; scroll by swiping, or with `Ctrl-b PgUp`.
 - Windows running Claude Code show the Claude session title as their name.
 - Drag to select: the selection stays highlighted and is copied. Double-tap selects a word, triple-tap a line.
 

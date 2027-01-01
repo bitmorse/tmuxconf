@@ -17,6 +17,7 @@
 
 [1;33m ▢ WINDOWS (like tabs)[0m
   [1mtap a tab[0m  switch to it (top bar)
+  [1mPgUp PgDn[0m  previous / next tab
   [1mtap +[0m      new window
   [1mCtrl-b c[0m   new window
   [1mCtrl-b n[0m   next window
