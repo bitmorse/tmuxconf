@@ -7,8 +7,9 @@ It works well from phone SSH apps such as ServerCat.
 ## Install on a new server
 
 ```sh
-git clone <this-repo-url> ~/tmuxconf
-cd ~/tmuxconf && make install
+git clone https://github.com/bitmorse/tmuxconf.git ~/tmuxconf
+cd ~/tmuxconf
+make install
 ```
 
 ## Update
