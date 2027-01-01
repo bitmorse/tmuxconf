@@ -61,5 +61,3 @@
 [1;33m 🔄 UPDATE THIS SETUP[0m
   in a shell, on each server:
   [1mmake -C ~/.tmux/tmuxconf update[0m
-
-[2m  q = close help[0m

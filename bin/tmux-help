@@ -1,4 +1,61 @@
 #!/usr/bin/env bash
-# Show the tmux cheatsheet (also on Ctrl-b h inside tmux)
+# Show the tmux cheatsheet (also on Ctrl-b h inside tmux).
+# Swipe / arrows / PgUp PgDn scroll. Tap the bottom bar, or q / Esc, to close.
 here="$(dirname "$(readlink -f "$0")")"
-exec less -R -P '  ↑↓ scroll · q close' "$here/../share/cheatsheet.txt"
+file="$here/../share/cheatsheet.txt"
+[ -t 0 ] && [ -t 1 ] || exec cat "$file"
+
+mapfile -t lines < "$file"
+saved="$(stty -g)"
+trap 'printf "\e[?1006l\e[?1000l\e[?7h\e[?25h\e[?1049l"; stty "$saved"' EXIT
+trap 'exit 0' INT TERM HUP
+trap 'resized=1' WINCH
+stty -echo -icanon
+# alternate screen, no cursor, no wrapping, report taps and swipes
+printf '\e[?1049h\e[?25l\e[?7l\e[?1000h\e[?1006h'
+
+top=0 resized=1
+draw() {
+  local i out label="  ✕  CLOSE  (tap here or press q)"
+  if [ "$resized" ]; then read -r rows cols < <(stty size); page=$((rows - 1)); resized=; fi
+  local max=$(( ${#lines[@]} - page )); [ $max -lt 0 ] && max=0
+  [ $top -gt $max ] && top=$max; [ $top -lt 0 ] && top=0
+  out=$'\e[H'
+  for ((i = 0; i < page; i++)); do out+="${lines[top + i]-}"$'\e[0m\e[K\r\n'; done
+  printf '%s\e[1;30;42m%s\e[K\e[0m' "$out" "$label"
+}
+
+draw
+while :; do
+  IFS= read -rsn1 -t 1 key; rc=$?
+  if [ $rc -ne 0 ]; then
+    [ $rc -gt 128 ] || exit 0           # input closed (timeouts are > 128)
+    [ "$resized" ] && draw
+    continue
+  fi
+  if [ "$key" = $'\e' ]; then
+    seq=""
+    while IFS= read -rsn1 -t 0.05 c; do
+      seq+="$c"; [[ "$seq" =~ ^[\[O][0-9\;\<]*[A-Za-z~]$ ]] && break
+    done
+    case "$seq" in
+      "") exit 0 ;;                     # Esc on its own
+      '[A'|OA) top=$((top - 1)) ;;
+      '[B'|OB) top=$((top + 1)) ;;
+      '[5~') top=$((top - page)) ;;
+      '[6~') top=$((top + page)) ;;
+      '[<64;'*) top=$((top - 1)) ;;     # swipe / wheel
+      '[<65;'*) top=$((top + 1)) ;;
+      '[<0;'*m) y="${seq##*;}"; [ "${y%m}" -ge "$rows" ] && exit 0 ;;   # tap released on the bar
+    esac
+  else
+    case "$key" in
+      q|Q) exit 0 ;;
+      k) top=$((top - 1)) ;;
+      j|"") top=$((top + 1)) ;;
+      b) top=$((top - page)) ;;
+      ' ') top=$((top + page)) ;;
+    esac
+  fi
+  read -t 0 || draw                     # more input waiting: redraw once at the end
+done
