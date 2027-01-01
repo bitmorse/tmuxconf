@@ -20,7 +20,7 @@ menu)
     | sed -E 's/[.,;:!?)]+$//' \
     | tac | awk '!seen[$0]++' | head -n 20 > "$state"
   if [ ! -s "$state" ]; then
-    tmux display-message -c "$client" "No URLs found in this pane"
+    "$(dirname "$self")/notify.sh" "$client" "No URLs found in this pane"
     exit 0
   fi
   keys=(1 2 3 4 5 6 7 8 9 0 a b c d e f g h i j)
@@ -38,8 +38,19 @@ pick)
   n="$2"; client="$3"
   url="$(sed -n "${n}p" "$state")"
   [ -n "$url" ] || exit 0
-  tmux set-buffer -w -t "$client" -- "$url"   # -w also sends it to the terminal's clipboard (OSC 52)
-  tmux display-popup -c "$client" -w 100% -h 60% -T " URL " -E "'$self' show $n"
+  here="$(dirname "$self")"
+  if "$here/version-ge" 3.2; then   # -w also sends it to the terminal's clipboard (OSC 52)
+    tmux set-buffer -w -t "$client" -- "$url"
+  else
+    tmux set-buffer -- "$url"
+  fi
+  if "$here/version-ge" 3.3; then
+    tmux display-popup -c "$client" -w 100% -h 60% -T " URL " -E "'$self' show $n"
+  elif "$here/version-ge" 3.2; then
+    tmux display-popup -c "$client" -w 100% -h 60% -E "'$self' show $n"
+  else
+    tmux new-window -n url "'$self' show $n"
+  fi
   ;;
 show)
   url="$(sed -n "${2}p" "$state")"

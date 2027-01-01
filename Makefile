@@ -66,6 +66,6 @@ check:
 	@for f in $(REPO)/bin/* $(REPO)/scripts/*; do [ -x "$$f" ] || chmod +x "$$f"; done
 	@command -v tmux >/dev/null || { echo "tmux is not installed (e.g. sudo apt install tmux)"; exit 1; }
 	@echo "$$(tmux -V)"
-	@$(REPO)/scripts/version-ge 3.2 || echo "  warning: tmux < 3.2: popups (help, URL view) won't work"
+	@$(REPO)/scripts/version-ge 3.2 || echo "  note: tmux < 3.2: help and URL view open in a window, not a popup"
 	@$(REPO)/scripts/version-ge 3.3 || echo "  note: tmux < 3.3: image passthrough skipped"
 	@$(REPO)/scripts/version-ge 3.4 || echo "  note: tmux < 3.4: hyperlinks, sixel images and the + button skipped"

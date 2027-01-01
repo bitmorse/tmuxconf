@@ -35,7 +35,8 @@ An old `~/.config/tmux/tmux.conf` is renamed the same way, because tmux would lo
 `make uninstall` removes the links.
 
 Features that need a newer tmux (image passthrough 3.3+, hyperlinks, sixel and the `+` button 3.4+)
-are skipped quietly on older servers. Run `make check` to see which features a server gets.
+are skipped quietly on older servers. Tested with tmux 3.0a, 3.2a, 3.3a, 3.4 and 3.5a;
+before 3.2, the cheatsheet and link view open in a window instead of a popup. Run `make check` to see which features a server gets.
 
 ## Per-server tweaks
 
