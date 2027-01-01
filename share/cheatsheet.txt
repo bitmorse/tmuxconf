@@ -23,7 +23,7 @@
   [1mCtrl-b w[0m   list all windows
   [1mCtrl-b 0-9[0m jump to window #
   [1mCtrl-b ,[0m   rename window
-  [1mCtrl-b Q[0m   close a window (menu)
+  [1mCtrl-b k[0m   close a window (menu)
 
 [1;33m ☰ SESSIONS[0m
   [1mCtrl-b s[0m   list sessions, tap one
@@ -44,14 +44,14 @@
   [1m2× tap    [0m select a word
   [1m3× tap    [0m select a line
   [1mtap       [0m clear selection
-  [1mCtrl-b A  [0m copy whole screen
+  [1mCtrl-b a  [0m copy whole screen
   [1mCtrl-b ]  [0m paste (inside tmux)
-  [1mCtrl-b T  [0m mouse off/on
+  [1mCtrl-b t  [0m mouse off/on
 
   To copy to your PHONE (ServerCat):
-  1. [1mCtrl-b T[0m  (mouse off)
+  1. [1mCtrl-b t[0m  (mouse off)
   2. long-press, select, copy
-  3. [1mCtrl-b T[0m  (mouse on again)
+  3. [1mCtrl-b t[0m  (mouse on again)
 
 [1;33m 🆘 STUCK?[0m
   [1mq[0m or [1mEsc[0m   get out of most things

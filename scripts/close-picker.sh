@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ctrl-b Q: menu of this session's windows; tap one to close it (asks y/n first).
+# Ctrl-b k: menu of this session's windows; tap one to close it (asks y/n first).
 set -u
 client="$1"
 args=()
