@@ -36,10 +36,12 @@
   [1mCtrl-b $[0m   rename session
 
 [1;33m ◫ SPLIT SCREEN (panes)[0m
+  [1mOption-d[0m   split left | right
   [1mCtrl-b %[0m   split left | right
   [1mCtrl-b "[0m   split top / bottom
   [1mCtrl-b o[0m   go to next pane
   [1mCtrl-b z[0m   zoom pane (again=undo)
+  [1mOption-w[0m   close pane or tab
   [1mCtrl-b x[0m   close pane
 
 [1;33m 📋 COPY TEXT[0m

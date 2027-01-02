@@ -50,7 +50,7 @@ Put them in `~/.tmux.local.conf`. It is loaded last and is not part of the repo.
 ```
 tmux.conf          the config
 bin/               commands: tmux-help, img-test
-scripts/           helpers called by tmux.conf (url-picker, close-picker, version-ge, fix-cell-size)
+scripts/           helpers called by tmux.conf (url-picker, close-picker, close-pane, version-ge, fix-cell-size)
 share/             cheatsheet.txt (shown by Ctrl-b h)
 ```
 
@@ -68,6 +68,9 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
   and hides on screens under 20 rows (phone held sideways).
 - `PgUp` / `PgDn`: previous or next tab, no `Ctrl-b` needed. Programs such as `less` no longer get
   these keys; scroll by swiping, or with `Ctrl-b PgUp`.
+- `Option-d` (Alt-d): split side by side, no `Ctrl-b` needed.
+- `Option-w` (Alt-w): close this pane, or the tab if it has only one. Asks first.
+  Programs no longer get these two keys.
 - Windows running Claude Code show the Claude session title as their name.
 - Drag to select: the selection stays highlighted and is copied. Double-tap selects a word, triple-tap a line.
 
