@@ -76,6 +76,9 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
 Copied text always goes to the tmux buffer (`Ctrl-b ]` pastes it). It also reaches your
 device's clipboard if the terminal app accepts OSC 52, as iTerm2 can.
 
+In iTerm2, allow it under Settings > General > Selection > "Applications in terminal
+may access clipboard". To select with iTerm2 itself, hold Option while dragging.
+
 ServerCat ignored OSC 52 when tested (January 2027). To copy to the phone there,
 long-press to select and copy with ServerCat itself. This works with mouse mode on or off.
 Wrapped lines are copied with their line breaks; for links, tap them or use `Ctrl-b u`.
