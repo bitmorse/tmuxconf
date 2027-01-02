@@ -73,7 +73,7 @@ Press `Ctrl-b h` inside tmux to see them all. The added ones are:
   Enter (tmux 3.2+) or `y` closes, `n` or Esc cancels.
   Programs no longer get these two keys.
 - Windows running Claude Code show the Claude session title as their name.
-- Drag to select: the selection stays highlighted and is copied. Double-tap selects a word, triple-tap a line.
+- Drag to select: the selection is copied and stays highlighted (not in iTerm2, see below). Double-tap selects a word, triple-tap a line.
 
 ### Copying to your device's clipboard
 
@@ -81,7 +81,10 @@ Copied text always goes to the tmux buffer (`Ctrl-b ]` pastes it). It also reach
 device's clipboard if the terminal app accepts OSC 52, as iTerm2 can.
 
 In iTerm2, allow it under Settings > General > Selection > "Applications in terminal
-may access clipboard". To select with iTerm2 itself, hold Option while dragging.
+may access clipboard". Then just drag to select: the text is copied when you let go, so
+`Cmd-C` isn't needed, and `Cmd-V` pastes. The highlight disappears after copying, because
+tmux ignores `Cmd-V` while it is showing. To select with iTerm2 itself and copy with
+`Cmd-C`, hold Option while dragging.
 
 ServerCat ignored OSC 52 when tested (January 2027). To copy to the phone there,
 long-press to select and copy with ServerCat itself. This works with mouse mode on or off.

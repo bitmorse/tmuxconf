@@ -53,6 +53,9 @@
   [1mCtrl-b ]  [0m paste (inside tmux)
   [1mCtrl-b t  [0m mouse off/on
 
+  On a MAC (iTerm2): drag copies,
+  Cmd-V pastes. No Cmd-C needed.
+
   To copy to your PHONE (ServerCat):
   long-press, select, copy
 
